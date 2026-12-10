@@ -19,6 +19,11 @@
     "sass": "^1.79.2",
     "sass-loader": "^16.0.1"
   },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.4"
+    }
+  },
   "volta": {
     "node": "24.18.1",
     "npm": "11.8.0"

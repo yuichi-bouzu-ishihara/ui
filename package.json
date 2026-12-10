@@ -86,6 +86,9 @@
   "overrides": {
     "mkdist": {
       "vue-sfc-transformer": "$vue-sfc-transformer"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.4"
     }
   },
   "volta": {
