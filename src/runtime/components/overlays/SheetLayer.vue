@@ -1,11 +1,11 @@
 <template>
 	<div ref="element" :class="`sheetLayer${isOpen ? ' _open' : ''}`">
 		<div class="sheetLayer-inner">
-			<TransitionGroup name="sheet" @after-leave="afterLeave">
+			<component :is="TransitionGroup" name="sheet" @after-leave="afterLeave">
 				<component :is="basics[item.component]" v-for="item in list.filter(item => item.component !== '')"
 					:key="`sheetLayer-inner-item-${item.index}`" v-bind="item.props" :index="item.index" />
 				<slot />
-			</TransitionGroup>
+			</component>
 		</div>
 		<TransitionFade>
 			<Backdrop v-if="list.length" class="sheetLayer-overlay" v-bind="backdrop" />
@@ -14,7 +14,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount } from 'vue'
+// <TransitionGroup> と直接書くと、SSR では空の <slot /> が <!----> を出し、ブラウザ側と食い違って hydration mismatch になる。
+// <component :is> で渡すと SSR でもブラウザと同じ描画処理を通るため、出力が揃う。
+import { computed, onBeforeUnmount, TransitionGroup } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSheet } from '../../composables/overlays/sheet'
 import TransitionFade from '../transition/TransitionFade.vue'
