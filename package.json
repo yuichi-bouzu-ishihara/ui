@@ -89,6 +89,9 @@
     },
     "@mapbox/node-pre-gyp": {
       "tar": "^8.1.4"
+    },
+    "svgo": {
+      "css-select": "^7.0.0"
     }
   },
   "volta": {
